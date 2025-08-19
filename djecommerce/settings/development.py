@@ -7,7 +7,9 @@ INSTALLED_APPS += [
     'debug_toolbar'
 ]
 
-MIDDLEWARE += ['debug_toolbar.middleware.DebugToolbarMiddleware', ]
+MIDDLEWARE += ['debug_toolbar.middleware.DebugToolbarMiddleware', 
+               'allauth.account.middleware.AccountMiddleware',
+               ]
 
 # DEBUG TOOLBAR SETTINGS
 
