@@ -4,11 +4,14 @@ DEBUG = True
 ALLOWED_HOSTS = ['localhost','127.0.0.1''[::1]']
 
 INSTALLED_APPS += [
-    'debug_toolbar'
+    'debug_toolbar',
+    'django_prometheus',
 ]
 
-MIDDLEWARE += ['debug_toolbar.middleware.DebugToolbarMiddleware', 
+MIDDLEWARE += ['django_prometheus.middleware.PrometheusBeforeMiddleware',
+               'debug_toolbar.middleware.DebugToolbarMiddleware', 
                'allauth.account.middleware.AccountMiddleware',
+               'django_prometheus.middleware.PrometheusAfterMiddleware',
                ]
 
 # DEBUG TOOLBAR SETTINGS
